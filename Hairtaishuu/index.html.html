@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Сайхан сахиусан тэнгэртээ энэ хорвоог гэрэлтүүлж ирсэн өдрийн мэнд хүргэе.</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ffb6c1, #fff0f5);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.container {
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+}
+
+h1 {
+    color: #ff2f6d;
+    margin: 10px 0;
+    font-size: clamp(22px, 6vw, 30px);
+}
+
+.cake {
+    font-size: 90px;
+    animation: float 2s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+
+/* Envelope */
+.envelope {
+    font-size: 70px;
+    margin: 10px 0;
+    cursor: pointer;
+}
+
+.open-text {
+    color: #ff2f6d;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+/* Letter box */
+.letter {
+    display: none;
+    background: white;
+    border-radius: 18px;
+    padding: 18px;
+    width: 100%;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.page {
+    display: none;
+    font-size: clamp(14px, 4vw, 17px);
+    color: #444;
+    line-height: 1.6;
+}
+
+.page.active {
+    display: block;
+}
+
+.buttons {
+    margin-top: 12px;
+}
+
+button {
+    background: #ff2f6d;
+    border: none;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    margin: 0 6px;
+}
+
+/* floating hearts */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    color: rgba(255,47,109,0.4);
+    animation: hearts 7s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes hearts {
+    from { transform: translateY(0) scale(1); opacity: 1; }
+    to { transform: translateY(-110vh) scale(1.6); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="cake">🎂</div>
+    <h1>Happy Birthday My Love ❤️</h1>
+
+    <div class="envelope" onclick="openLetter()">💌</div>
+    <div class="open-text">Хайр энэ захиан дээр дардаа</div>
+
+    <div class="letter" id="letterBox">
+
+        <div class="page active">
+            <h3>🌖🌖🌖</h3>
+            <p>
+                Хайрт Анирландаа төрсөн өдрийн мэндийг хүргэе ааа. Би бас тийм ч гоё хийж чадсангүй ээ гэхдээ
+                    чадлаараа л хийлээ. Энэ ч яахав . Зааа тэгээд 17 нас хүрлээ улам л том, мундаг , хөөрхөн охин болоод
+                    байнадаа удахгүй 18 гээл яиааа. Төрсөн өдрөө сайхан тэмдэглээрэй сайхан охин минь.
+
+            </p>
+        </div>
+
+        <div class="page">
+            <h3>🫶🫶🫶</h3>
+            <p>
+                 Юуны өмнө чамдаа маш их баярладаг шүү. Чамтайгаа өнгөрүүлсэн мөч бүхэн хэзээ ч мартагдашгүй сайхан
+                    дурсамжуудийн нэг. Ядарсан үед чи минь намайг амрааж өгдөг байсан, гунигласан үед чи минь миний баяр
+                    баясал болж байсан.Товчхондоо бол бүх зүйлийг сайн сайхнаар өөрчилдөг тийм л сайхан хүн.
+
+            </p>
+        </div>
+
+        <div class="page">
+            <h3>💞Сүүлийн хуудас</h3>
+            <p>
+               Ярилцмаар үе гарах юм бол надруу бичээрэй би дуртайяа ярилцана шүү хэхэ. Заа тэгээд өөртөөө сэтгэл
+                    хангалуун байгаарай эмороод байвдаа. Гого юм авч идэж байгаарай. Зураг эдрээ явуулж бгарай ааа заза
+                    тоголси. Амжилт, хичээгээрэй. Мундаг байгаашүү чи минь. Чамдаа л үнэнч байна амлая.
+                    Хайртайй🙆‍♂️🙆‍♂️🙆‍♂️
+
+            </p>
+        </div>
+
+        <div class="buttons">
+            <button onclick="prevPage()">⬅</button>
+            <button onclick="nextPage()">➡</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+let current = 0;
+const pages = document.querySelectorAll(".page");
+const letterBox = document.getElementById("letterBox");
+
+function openLetter() {
+    letterBox.style.display = "block";
+}
+
+function showPage(i) {
+    pages.forEach(p => p.classList.remove("active"));
+    pages[i].classList.add("active");
+}
+
+function nextPage() {
+    current = (current + 1) % pages.length;
+    showPage(current);
+}
+
+function prevPage() {
+    current = (current - 1 + pages.length) % pages.length;
+    showPage(current);
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (14 + Math.random() * 20) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
